@@ -2,6 +2,12 @@
 
 Second-hand marketplace app for **Kosovo and the Balkan region**. List and discover used items and cars in a simple, clean interface.
 
+## Screenshots
+
+| Home | New Listing |
+|------|-------------|
+| ![Home](assets/images/Screenshot_1771528358.png) | ![New Listing](assets/images/Screenshot_1771529076.png) |
+
 ## Features
 
 - **Home** – Browse fresh listings in a two-column grid
@@ -46,6 +52,29 @@ flutter build ios
 # Web
 flutter build web
 ```
+
+## Görseller (Images)
+
+Uygulama görsellerini şu klasöre koyun:
+
+```
+treggo/
+└── assets/
+    └── images/     ← Buraya .jpg, .png, .webp vb. ekleyin
+```
+
+Kodda kullanım:
+
+```dart
+Image.asset('assets/images/urun_foto.jpg')
+// veya
+DecorationImage(
+  image: AssetImage('assets/images/placeholder.png'),
+  fit: BoxFit.cover,
+)
+```
+
+Yeni dosya ekledikten sonra `flutter pub get` çalıştırmanız yeterli (pubspec'te `assets/images/` zaten tanımlı).
 
 ## Project Structure
 

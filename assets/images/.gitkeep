@@ -1,0 +1,2 @@
+# Bu klasöre uygulama görsellerini koyun (örn. ürün fotoğrafları, placeholder).
+# Kullanım: Image.asset('assets/images/dosya_adi.jpg')
