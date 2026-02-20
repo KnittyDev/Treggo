@@ -12,6 +12,8 @@ class AppTheme {
   static const Color notificationBadge = Color(0xFFE53935);
   /// Beğenilen kalp rengi (#ff385c)
   static const Color favoriteRed = Color(0xFFFF385C);
+  /// Mesajlarda aktif/çevrimiçi göstergesi
+  static const Color activeGreen = Color(0xFF22C55E);
 
   static ThemeData get lightTheme {
     return ThemeData(

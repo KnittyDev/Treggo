@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 
-/// Ana sayfa üst çubuğu: başlık, bildirim (badge'li), profil ikonu.
+/// Ana sayfa üst çubuğu: başlık, bildirim (badge'li).
 class TopNavBar extends StatelessWidget implements PreferredSizeWidget {
   const TopNavBar({super.key});
 
@@ -28,15 +28,7 @@ class TopNavBar extends StatelessWidget implements PreferredSizeWidget {
       titleSpacing: 16,
       actions: [
         _NotificationIcon(),
-        const SizedBox(width: 4),
-        IconButton(
-          onPressed: () {},
-          icon: const Icon(Icons.person_outline, color: AppTheme.pureBlack, size: 22),
-          iconSize: 22,
-          padding: const EdgeInsets.all(8),
-          constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-        ),
-        const SizedBox(width: 4),
+        const SizedBox(width: 8),
       ],
     );
   }

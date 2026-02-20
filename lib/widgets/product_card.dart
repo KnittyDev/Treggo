@@ -45,7 +45,7 @@ class ProductCard extends StatelessWidget {
                 children: [
                   Positioned.fill(
                     child: ClipRRect(
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+                      borderRadius: BorderRadius.circular(12),
                       child: imageWidget ??
                           (imageUrl != null
                               ? Image.network(

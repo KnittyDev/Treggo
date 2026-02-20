@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:image_picker/image_picker.dart';
 import '../theme/app_theme.dart';
 
 /// Yeni ilan (Sell) sayfası: fotoğraf, başlık, fiyat (€), kategori, durum, açıklama, konum.
@@ -19,12 +22,25 @@ class _NewListingScreenState extends State<NewListingScreen> {
 
   String? _selectedCategory;
   String _condition = 'New';
+  List<XFile> _selectedImages = [];
   static const List<String> _conditions = ['New', 'Used - Good', 'Used - Fair'];
 
-  static const List<String> _categories = [
-    'Cars', 'Tech', 'Furniture', 'Home', 'Fashion',
-    'Electronics', 'Sports', 'Books', 'Toys', 'Garden',
-    'Tools', 'Appliances', 'Music', 'Baby', 'Other',
+  static const List<_CategoryOption> _categoryOptions = [
+    _CategoryOption('Cars', Icons.directions_car),
+    _CategoryOption('Tech', Icons.smartphone),
+    _CategoryOption('Furniture', Icons.chair),
+    _CategoryOption('Home', Icons.home),
+    _CategoryOption('Fashion', Icons.checkroom),
+    _CategoryOption('Electronics', Icons.tv),
+    _CategoryOption('Sports', Icons.sports_soccer),
+    _CategoryOption('Books', Icons.menu_book),
+    _CategoryOption('Toys', Icons.toys),
+    _CategoryOption('Garden', Icons.yard),
+    _CategoryOption('Tools', Icons.build),
+    _CategoryOption('Appliances', Icons.kitchen),
+    _CategoryOption('Music', Icons.piano),
+    _CategoryOption('Baby', Icons.child_care),
+    _CategoryOption('Other', Icons.more_horiz),
   ];
 
   @override
@@ -99,12 +115,21 @@ class _NewListingScreenState extends State<NewListingScreen> {
     );
   }
 
+  Future<void> _pickImages() async {
+    final picker = ImagePicker();
+    final list = await picker.pickMultiImage(imageQuality: 85);
+    if (list.isEmpty) return;
+    setState(() {
+      _selectedImages = list.take(10).toList();
+    });
+  }
+
   Widget _buildPhotoUpload() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         GestureDetector(
-          onTap: () {},
+          onTap: _pickImages,
           child: Container(
             height: 160,
             decoration: BoxDecoration(
@@ -140,7 +165,9 @@ class _NewListingScreenState extends State<NewListingScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Tap to upload up to 10 photos',
+                    _selectedImages.isEmpty
+                        ? 'Tap to upload up to 10 photos'
+                        : '${_selectedImages.length} photo(s) selected',
                     style: GoogleFonts.inter(
                       fontSize: 13,
                       color: AppTheme.grayText,
@@ -152,18 +179,37 @@ class _NewListingScreenState extends State<NewListingScreen> {
           ),
         ),
         const SizedBox(height: 12),
-        Row(
-          children: List.generate(3, (index) {
-            return Container(
-              margin: EdgeInsets.only(right: index < 2 ? 12 : 0),
-              width: 72,
-              height: 72,
-              decoration: BoxDecoration(
-                color: AppTheme.lightGray,
+        SizedBox(
+          height: 72,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: _selectedImages.isEmpty ? 3 : _selectedImages.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            itemBuilder: (context, index) {
+              if (_selectedImages.isEmpty) {
+                return Container(
+                  width: 72,
+                  height: 72,
+                  decoration: BoxDecoration(
+                    color: AppTheme.lightGray,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                );
+              }
+              final path = _selectedImages[index].path;
+              return ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-              ),
-            );
-          }),
+                child: SizedBox(
+                  width: 72,
+                  height: 72,
+                  child: Image.file(
+                    File(path),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              );
+            },
+          ),
         ),
       ],
     );
@@ -231,7 +277,16 @@ class _NewListingScreenState extends State<NewListingScreen> {
     );
   }
 
+  IconData? get _selectedCategoryIcon {
+    if (_selectedCategory == null) return null;
+    for (final o in _categoryOptions) {
+      if (o.label == _selectedCategory) return o.icon;
+    }
+    return null;
+  }
+
   Widget _buildCategoryDropdown() {
+    final icon = _selectedCategoryIcon;
     return GestureDetector(
       onTap: () => _showCategoryPicker(context),
       child: Container(
@@ -242,6 +297,10 @@ class _NewListingScreenState extends State<NewListingScreen> {
         ),
         child: Row(
           children: [
+            if (icon != null) ...[
+              Icon(icon, color: AppTheme.pureBlack, size: 22),
+              const SizedBox(width: 12),
+            ],
             Expanded(
               child: Text(
                 _selectedCategory ?? 'Select Category',
@@ -278,17 +337,26 @@ class _NewListingScreenState extends State<NewListingScreen> {
           ),
           child: ListView(
             shrinkWrap: true,
-            children: _categories
-                .map((c) => ListTile(
+            children: _categoryOptions
+                .map((option) => ListTile(
+                      leading: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: AppTheme.lightGray,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Icon(option.icon, color: AppTheme.pureBlack, size: 22),
+                      ),
                       title: Text(
-                        c,
+                        option.label,
                         style: GoogleFonts.inter(
                           fontSize: 16,
                           color: AppTheme.pureBlack,
                         ),
                       ),
                       onTap: () {
-                        setState(() => _selectedCategory = c);
+                        setState(() => _selectedCategory = option.label);
                         Navigator.pop(context);
                       },
                     ))
@@ -404,6 +472,12 @@ class _NewListingScreenState extends State<NewListingScreen> {
       ),
     );
   }
+}
+
+class _CategoryOption {
+  const _CategoryOption(this.label, this.icon);
+  final String label;
+  final IconData icon;
 }
 
 /// Kesikli çerçeve (dashed border) çizer.
