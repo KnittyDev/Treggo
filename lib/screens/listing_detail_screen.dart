@@ -4,7 +4,7 @@ import '../theme/app_theme.dart';
 import '../models/listing_detail.dart';
 import '../utils/favorite_toast.dart';
 
-/// İlan detay sayfası: carousel, fiyat, başlık, item details, açıklama, Call / Message Seller.
+/// İlan detay sayfası: temel olarak: carousel, fiyat, başlık, item details, açıklama, Call / Message Seller.
 class ListingDetailScreen extends StatefulWidget {
   const ListingDetailScreen({
     super.key,
